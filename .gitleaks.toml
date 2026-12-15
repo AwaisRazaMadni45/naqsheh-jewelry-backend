@@ -1,0 +1,7 @@
+title = "Backend Secret Detection Rules"
+
+[[rules]]
+id = "custom-password"
+description = "Detect hardcoded passwords and API keys"
+regex = '''(?i)(password|api_key)\s*=\s*["'][^"']+["']'''
+keywords = ["password", "api_key"]
