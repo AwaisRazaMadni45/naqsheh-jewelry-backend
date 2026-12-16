@@ -1,5 +1,4 @@
-
-name: Backend Secret Scanning
+name: Backend Security Scanning
 
 on:
   push:
@@ -24,3 +23,21 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_CONFIG: .gitleaks.toml
+
+
+  semgrep-scan:
+    name: Scan Backend for Vulnerabilities
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Semgrep
+        run: |
+          pipx install semgrep
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Run Semgrep
+        run: semgrep scan --config auto --error
+
